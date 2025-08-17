@@ -1,0 +1,37 @@
+<!doctype html><html lang='vi'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>Lịch sử nhập kho - v2.4</title><link rel='stylesheet' href='assets/css/main.css'/></head><body><div class='layout'>
+    <div class='sidebar'>
+      <div class='brand'><div class='logo'></div><span>CMS Admin</span></div>
+      <div class='nav'>
+        <div class='group'>MAIN</div>
+        <a class='item ' href='dashboard.html'>📊 <span>Dashboard</span></a>
+        <a class='item ' href='products.html'>🛒 <span>Sản phẩm</span></a>
+        <a class='item ' href='orders.html'>🧾 <span>Đơn hàng</span></a>
+        <a class='item active' href='stock_history.html'>📚 <span>Lịch sử nhập kho</span></a>
+        <a class='item ' href='warehouse.html'>📦 <span>Kho</span></a>
+        <div class='group'>QUẢN LÝ</div>
+        <a class='item ' href='members.html'>👥 <span>Thành viên</span></a>
+        <a class='item ' href='roles.html'>🔑 <span>Admin Role</span></a>
+        <a class='item ' href='topup.html'>💳 <span>Nạp tiền</span></a>
+        <a class='item ' href='coupons.html'>🏷️ <span>Mã giảm giá</span></a>
+        <a class='item ' href='promos.html'>🎁 <span>Khuyến mãi nạp</span></a>
+        <a class='item ' href='settings.html'>⚙️ <span>Cài đặt</span></a>
+      </div>
+    </div><div class='main'><div class='topbar'><div class='search'>🔎 <input class='input' placeholder='Tìm nhanh...' style='background:transparent;border:none;outline:0;padding:0'></div><div class='actions'><button class='btn gray'>Bell</button><button class='btn'>Tạo mới</button><button class='btn red'>Đăng xuất</button></div></div><div class='container'>
+<h2>Lịch sử nhập kho</h2>
+<div class='filters'>
+  <input id='qProduct' class='input' placeholder='Tên sản phẩm'>
+  <input id='qSeller' class='input' placeholder='Seller'>
+  <input id='qFrom' class='input' type='date'>
+  <input id='qTo' class='input' type='date'>
+  <button class='btn gray' onclick='render()'>Lọc</button>
+  <button class='btn' onclick='exportCsv()'>Export CSV</button>
+</div>
+<div id='list' class='tablewrap'><table>
+  <thead><tr><th>Thời gian</th><th>Sản phẩm</th><th class='center'>SL</th><th>Ghi chú</th><th class='right'>Giá vốn (total)</th><th>Nguồn</th><th>Seller</th></tr></thead>
+  <tbody id='tb'></tbody></table></div>
+<div style='display:flex;gap:8px;justify-content:flex-end;margin-top:10px'>
+  <button class='btn gray' onclick='prevPage()'>« Prev</button>
+  <span id='pageInfo' class='badge'>Page 1</span>
+  <button class='btn gray' onclick='nextPage()'>Next »</button>
+</div>
+</div></div></div><script>function money(v){return Number(v||0).toLocaleString('vi-VN')+'đ'}</script><script src='assets/js/app.js'></script><script src='assets/js/stock_history.js'></script></body></html>

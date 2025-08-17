@@ -1,0 +1,124 @@
+<!doctype html><html lang='vi'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>Sản phẩm - v2.4</title><link rel='stylesheet' href='assets/css/main.css'/></head><body><div class='layout'>
+    <div class='sidebar'>
+      <div class='brand'><div class='logo'></div><span>CMS Admin</span></div>
+      <div class='nav'>
+        <div class='group'>MAIN</div>
+        <a class='item ' href='dashboard.html'>📊 <span>Dashboard</span></a>
+        <a class='item active' href='products.html'>🛒 <span>Sản phẩm</span></a>
+        <a class='item ' href='orders.html'>🧾 <span>Đơn hàng</span></a>
+        <a class='item ' href='stock_history.html'>📚 <span>Lịch sử nhập kho</span></a>
+        <a class='item ' href='warehouse.html'>📦 <span>Kho</span></a>
+        <div class='group'>QUẢN LÝ</div>
+        <a class='item ' href='members.html'>👥 <span>Thành viên</span></a>
+        <a class='item ' href='roles.html'>🔑 <span>Admin Role</span></a>
+        <a class='item ' href='topup.html'>💳 <span>Nạp tiền</span></a>
+        <a class='item ' href='coupons.html'>🏷️ <span>Mã giảm giá</span></a>
+        <a class='item ' href='promos.html'>🎁 <span>Khuyến mãi nạp</span></a>
+        <a class='item ' href='settings.html'>⚙️ <span>Cài đặt</span></a>
+      </div>
+    </div><div class='main'><div class='topbar'><div class='search'>🔎 <input class='input' placeholder='Tìm nhanh...' style='background:transparent;border:none;outline:0;padding:0'></div><div class='actions'><button class='btn gray'>Bell</button><button class='btn'>Tạo mới</button><button class='btn red'>Đăng xuất</button></div></div><div class='container'>
+<h2>Quản lý sản phẩm</h2>
+<div class='filters'>
+  <input id='fName' class='input' placeholder='Tên sản phẩm/Mail'>
+  <select id='fStatus'><option value=''>Tất cả trạng thái</option><option value='on'>Đang hiển thị</option><option value='off'>Ẩn</option></select>
+  <button class='btn gray' onclick='applyFilter()'>Search</button>
+  <button class='btn' onclick='openEdit()'>+ Tạo sản phẩm</button>
+</div>
+<div class='tablewrap'><table>
+  <colgroup><col style='width:70px'/><col style='width:70px'/><col/><col style='width:100px'/><col style='width:100px'/><col style='width:120px'/><col style='width:120px'/><col style='width:100px'/><col style='width:230px'/></colgroup>
+  <thead><tr><th>ID</th><th>Logo</th><th>Mail</th><th>Live</th><th>Quốc gia</th><th class='right'>Giá</th><th class='center'>Số lượng</th><th>Hiển thị</th><th>Hành động</th></tr></thead>
+  <tbody id='tb'></tbody>
+</table></div>
+<div class='card' style='margin-top:14px'>
+  <h3>Preview Trang chủ</h3>
+  <div class='preview-row' style='margin-top:8px'>
+    <div class='cell'><div class='logo-sm'><img id='pvLogo' src='assets/img/placeholder.svg'/></div></div>
+    <div class='cell' id='pvMail'>HotMail NEW</div>
+    <div class='cell' id='pvLive'>Live</div>
+    <div class='cell' id='pvCountry'>VN</div>
+    <div class='cell' id='pvPrice'>50.000đ</div>
+    <div class='cell' id='pvStock'>120</div>
+    <div class='cell'>Mua</div>
+  </div>
+</div>
+
+<!-- Edit Modal -->
+<div class='modal' id='modalEdit'><div class='box'>
+  <h3 id='editTitle'>Sửa sản phẩm</h3>
+  <div class='row'>
+    <div>
+      <label>Logo (nén 128x128)</label>
+      <div class='drop'>
+        <div class='logo'><img id='mLogo' src='assets/img/placeholder.svg'/></div>
+        <div>
+          <input id='mLogoFile' type='file' accept='image/*' class='input'/>
+          <div class='muted' style='font-size:12px;margin-top:4px'>Tự resize 128×128 & nén PNG ~0.85</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <label>Tên sản phẩm (Mail)</label><br>
+      <input id='mName' class='input' placeholder='VD: HotMail NEW'>
+    </div>
+  </div>
+  <div class='row'>
+    <div><label>Giá bán</label><br><input id='mPrice' class='input' type='number' min='0' step='1000' placeholder='50000'></div>
+    <div><label>Quốc gia</label><br><input id='mCountry' class='input' placeholder='VN'></div>
+  </div>
+  <div class='row'>
+    <div><label>Live badge</label><br><input id='mLive' class='input' placeholder='Live'></div>
+    <div><label>Chuyên mục</label><br><input id='mCategory' class='input' placeholder='Hotmail VN'></div>
+  </div>
+  <div><label>Mô tả</label><br><textarea id='mDesc' class='input' rows='3'></textarea></div>
+  <div style='display:flex;align-items:center;gap:10px;margin-top:8px'>
+    <span>Hiển thị sản phẩm:</span><div id='mStatus' class='switch on'></div>
+  </div>
+  <div style='display:flex;gap:8px;margin-top:12px'>
+    <button class='btn' onclick='saveProduct()'>Lưu</button><button class='btn gray' onclick='closeEdit()'>Đóng</button>
+  </div>
+</div></div>
+
+<!-- Import Modal (with worker + chunk + error download) -->
+<div class='modal' id='modalImport'><div class='box'>
+  <h3>Nhập hàng: <span id='impName'></span></h3>
+  <div class='tab'>
+    <div id='tManual' class='pill active' onclick='switchTab("manual")'>Dán danh sách</div>
+    <div id='tFile' class='pill' onclick='switchTab("file")'>Tải file .txt/.csv</div>
+    <div id='tAPI' class='pill' onclick='switchTab("api")'>Nhập qua API</div>
+  </div>
+  <div id='paneManual'>
+    <div class='row'>
+      <div><label>Số lượng (auto nếu có danh sách)</label><br><input id='impQty' class='input' type='number' min='1' value='1'></div>
+      <div><label>Giá vốn / mỗi TK</label><br><input id='impCost' class='input' type='number' min='0' step='100' value='0'></div>
+    </div>
+    <div style='margin-top:8px'>
+      <label>Danh sách (1 dòng = 1 TK)</label>
+      <textarea id='impList' class='input' rows='12' placeholder='Mail|Pass|Refresh_token|ClientID'></textarea>
+      <div class='muted' style='font-size:12px;margin-top:4px'>Chuẩn: <b>Mail|Pass|Refresh_token|ClientID</b></div>
+    </div>
+    <div id='errorsBox' class='muted' style='margin-top:6px'></div>
+  </div>
+  <div id='paneFile' style='display:none'>
+    <input id='impFile' type='file' accept='.txt,.csv' class='input'>
+    <div class='progress' style='margin-top:8px'><div id='progBar'></div></div>
+    <div id='errorsBoxFile' class='muted' style='margin-top:6px'></div>
+  </div>
+  <div id='paneAPI' style='display:none'>
+    <div class='row'>
+      <div><label>Endpoint URL</label><br><input id='apiUrl' class='input' placeholder='https://api.yourdomain/import'></div>
+      <div><label>API Key</label><br><input id='apiKey' class='input' placeholder='SECRET_KEY'></div>
+    </div>
+    <div class='muted' style='font-size:12px;margin-top:6px'>Demo sẽ mock 5 dòng hợp lệ + 1 dòng lỗi. Khi nối backend, đổi sang fetch thật.</div>
+  </div>
+  <div class='row' style='margin-top:8px'>
+    <div><label>Ghi chú lô</label><br><input id='impNote' class='input' placeholder='Batch 2025-08'></div>
+    <div><label>Seller</label><br><input id='impSeller' class='input' value='admin'></div>
+  </div>
+  <div style='display:flex;gap:8px;margin-top:12px'>
+    <button class='btn' onclick='doImport()'>Nhập hàng</button><button class='btn gray' onclick='closeImport()'>Đóng</button>
+    <button class='btn warn' onclick='downloadErrors()'>Tải file lỗi</button>
+  </div>
+  <h4 style='margin-top:14px'>Lịch sử nhập kho (gần nhất)</h4>
+  <div class='history' id='impHistory'></div>
+</div></div>
+</div></div></div><script>function money(v){return Number(v||0).toLocaleString('vi-VN')+'đ'}</script><script src='assets/js/app.js'></script><script src='assets/js/products.js'></script></body></html>

@@ -1,0 +1,58 @@
+<!doctype html><html lang="vi"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Trang chủ</title><link rel="stylesheet" href="assets/css/main.css"/></head><body>
+
+<div class="top"><div class="container inner">
+  <div class="lang"><img src="assets/img/vn.svg" width="18" height="12" alt="VN"/><span>VN</span></div>
+  <div class="auth"><a class="btn-small" href="login.html">Đăng nhập</a><a class="btn-small primary" href="signup.html">Đăng ký</a></div>
+</div></div>
+<div class="subnav"><div class="container pills">
+  <a class="pill active" href="index.html">🏠 Trang chủ</a>
+  <a class="pill" href="docs.html">📄 Tài liệu API</a>
+</div></div>
+
+<main class="container">
+  <section class="hero">
+    <div class="grid2">
+      <div class="card" style="height:180px;display:grid;place-items:center">
+        <div style="width:85%;height:120px;border-radius:14px;background:#0e203c;border:1px solid var(--border)"></div>
+      </div>
+      <div class="card"><h2>Hỗ Trợ và Chính Sách Bảo Hành</h2>
+        <ul><li>Check Live trước khi giao.</li><li>Bảo hành sai pass/không đúng loại.</li><li>Mỗi tài khoản bán một lần.</li><li>Dùng đúng thiết bị + trình duyệt đã mua để xem/tải (tự xoá sau 24h).</li><li>Ưu tiên OAuth2 thay IMAP/POP3/SMTP.</li></ul>
+      </div>
+    </div>
+  </section>
+  <div class="center-card"><div class="card tile"><h3>📥 Đọc hòm thư</h3><div class="muted">Xem hộp thư, trích OTP (UI demo).</div></div></div>
+  <section class="section">
+    <h2 style="margin:0 0 10px">Bảng giá dịch vụ</h2>
+    <div class="tablewrap"><table>
+      <colgroup><col style="width:70px"/><col/><col style="width:90px"/><col style="width:130px"/><col style="width:120px"/><col style="width:140px"/><col style="width:100px"/></colgroup>
+      <thead><tr><th class="center">ID</th><th>Mail</th><th class="center">Live</th><th class="center">Quốc gia</th><th class="right">Giá</th><th class="center">Số lượng còn</th><th class="center">(Mua)</th></tr></thead>
+      <tbody id="tbody"></tbody></table></div>
+  </section>
+  <div class="footer">Gặp vấn đề về Dịch vụ vui lòng liên hệ admin: <a href="#">Telegram</a> · <a href="#">Group Chat</a> · <a href="#">Kênh Thông Báo</a></div>
+</main>
+<script>
+const data=[
+  {id:1,brand:'hotmail',name:'HotMail NEW',desc:'Tài full định dạng gồm tokenid để đọc mail qua Oauth2',live:'Live',price:50000,stock:120},
+  {id:2,brand:'outlook',name:'OutLook NEW',desc:'Tài full định dạng gồm tokenid để đọc mail qua Oauth2',live:'Live',price:50000,stock:95},
+  {id:3,brand:'outlook',name:'OutLook DOMAIN NEW',desc:'Tài full định dạng gồm tokenid để đọc mail qua Oauth2',live:'Live',price:50000,stock:0},
+  {id:5,brand:'hotmail',name:'HOTMAIL TRUSTED [IMAP/POP3]',desc:'Dùng IMAP/POP3, đọc mail ổn định',live:'Live',price:650000,stock:730},
+  {id:6,brand:'outlook',name:'Outlook TRUSTED [IMAP/POP3]',desc:'Dùng IMAP/POP3, đọc mail ổn định',live:'Live',price:650000,stock:4686}
+];
+function money(n){return n.toLocaleString('vi-VN')+'đ';}
+function svg(p){return 'assets/img/'+p+'.svg';}
+const tb=document.querySelector('#tbody');
+data.forEach(r=>{
+  tb.insertAdjacentHTML('beforeend',`<tr>
+    <td class="center">#${r.id}</td>
+    <td><div style="display:flex;gap:8px;align-items:center"><img src="${svg(r.brand)}" width="18" height="18"/><b>${r.name}</b></div><div style="color:#9db2cf;font-size:12px;margin-top:4px">${r.desc}</div></td>
+    <td class="center"><span class="badge">Live</span></td>
+    <td class="center"><img src="${svg('vn')}" width="18" height="12"/> VN</td>
+    <td class="right price">${money(r.price)}</td>
+    <td class="center"><span class="stock-pill">${r.stock.toLocaleString('vi-VN')}</span></td>
+    <td class="center"><a class="btn-small primary" href="login.html">Mua</a></td>
+  </tr>`);
+});
+</script>
+</body></html>

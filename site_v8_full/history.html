@@ -1,0 +1,40 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Lịch sử giao dịch</title><link rel="stylesheet" href="assets/css/main.css"/></head><body>
+
+<div class="top"><div class="container inner">
+  <div class="lang"><img src="assets/img/vn.svg" width="18" height="12" alt="VN"/><span>VN</span></div>
+  <div class="auth">
+    <span class="btn-small">teampolicecat</span>
+    <span class="btn-small">Mail: 0đ</span>
+    <a class="btn-small" href="index.html">Đăng xuất</a>
+  </div>
+</div></div>
+<div class="subnav"><div class="container pills">
+  <a class="pill" href="index.html">🏠 Trang chủ</a>
+  <a class="pill" href="account.html">👤 Thông tin tài khoản</a>
+  <a class="pill" href="topup.html">💰 Nạp tiền</a>
+  <a class="pill active" href="history.html">🧾 Lịch sử giao dịch</a>
+  <a class="pill" href="docs.html">📄 Tài liệu API</a>
+</div></div>
+
+<main class="container page">
+  <h2 style="margin:0 0 12px">Lịch sử giao dịch</h2>
+  <div class="tablewrap"><table>
+    <colgroup><col style="width:180px"/><col style="width:120px"/><col style="width:130px"/><col/><col style="width:180px"/></colgroup>
+    <thead><tr><th>Mã hóa đơn</th><th class="right">Số tiền</th><th>Trạng thái</th><th>Tên sản phẩm / Ghi chú</th><th>Ngày</th></tr></thead>
+    <tbody id="hst"></tbody>
+  </table></div>
+</main>
+<script>
+const rows=[
+  {id:'N1PA9VANPE', amount:-15000, status:'Thất bại', note:'Mua Mail Domain', date:'2025-08-01 15:32:43'},
+  {id:'M9HW1TREE3', amount:5000, status:'Thành công', note:'Refund Get OAuth2', date:'2025-07-23 20:51:37'},
+  {id:'IYLHUWQC9A', amount:5000, status:'Thành công', note:'Refund Get OAuth2', date:'2025-07-23 20:51:36'}
+];
+const tb=document.getElementById('hst');
+rows.forEach(r=>{
+  const amt=(r.amount>=0?'<span class="success">'+r.amount.toLocaleString('vi-VN')+'đ</span>':'<span class="danger">'+r.amount.toLocaleString('vi-VN')+'đ</span>');
+  tb.insertAdjacentHTML('beforeend',`<tr><td>${r.id}</td><td class="right">${amt}</td><td>${r.status}</td><td>${r.note}</td><td>${r.date}</td></tr>`);
+});
+</script>
+</body></html>
